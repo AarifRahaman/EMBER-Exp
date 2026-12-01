@@ -5,7 +5,7 @@
 #include "FM_contracts.hpp"
 
 #include <cstddef>
-
+#include <type_traits>
 
 
 namespace ember {
@@ -14,9 +14,7 @@ namespace ember {
 
 template<FaultModel FM>
 class ISaboteur : public virtual ISaboteurBase {
-  protected:
-    ISaboteur() {}
-
+  
   public:
     virtual const size_t locations(const std::type_identity<FM>) const = 0;
 
