@@ -1,6 +1,7 @@
 #pragma once
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::resetCellList ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::resetCellList ()
 {
     static std::random_device rd;
     static std::mt19937 gen (rd ());
@@ -13,7 +14,8 @@ template <typename T> void ember::saboteur::priv::flipflop<T>::resetCellList ()
     freeSaLocations = bw;
 }
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::genSeuMask ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::genSeuMask ()
 {
     size_t pos = ember::math::random::uniform<> ((size_t)0, (size_t)bw);
     *seuMask |= 0x1 << pos;
@@ -23,7 +25,8 @@ template <typename T> void ember::saboteur::priv::flipflop<T>::genSeuMask ()
 #endif
 }
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::genSa1Mask ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::genSa1Mask ()
 {
     if (!cellList.empty ())
     {
@@ -43,7 +46,8 @@ template <typename T> void ember::saboteur::priv::flipflop<T>::genSa1Mask ()
     }
 }
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::genSa0Mask ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::genSa0Mask ()
 {
     if (!cellList.empty ())
     {
@@ -63,7 +67,8 @@ template <typename T> void ember::saboteur::priv::flipflop<T>::genSa0Mask ()
     }
 }
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::applySeuFault ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::applySeuFault ()
 {
     dout.write (dout.read () ^ *seuMask);
 
@@ -74,7 +79,8 @@ template <typename T> void ember::saboteur::priv::flipflop<T>::applySeuFault ()
     clearSeuMask ();
 }
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::applySa1Fault ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::applySa1Fault ()
 {
     dout.write (dout.read () | *sa1Mask);
 
@@ -83,7 +89,8 @@ template <typename T> void ember::saboteur::priv::flipflop<T>::applySa1Fault ()
 #endif
 }
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::applySa0Fault ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::applySa0Fault ()
 {
     dout.write (dout.read () & *sa0Mask);
 
@@ -92,37 +99,44 @@ template <typename T> void ember::saboteur::priv::flipflop<T>::applySa0Fault ()
 #endif
 }
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::clearSeuMask ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::clearSeuMask ()
 {
     *seuMask = 0;
 }
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::clearSa1Mask ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::clearSa1Mask ()
 {
     *sa1Mask = 0;
 }
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::clearSa0Mask ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::clearSa0Mask ()
 {
     *sa0Mask = ~0;
 }
 
-template <typename T> const char* ember::saboteur::priv::flipflop<T>::id ()
+template <typename T>
+requires (!ember::is_array<T>::value) const char* ember::saboteur::priv::flipflop<T>::id ()
 {
     return name.c_str ();
 }
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::reset ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::reset ()
 {
     dout.write (0);
 }
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::update ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::update ()
 {
     dout.write (din.read ());
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 std::vector<ember::ISaboteurBase*> ember::saboteur::priv::flipflop<T>::getSaboteurs ()
 {
     std::vector<ember::ISaboteurBase*> aux;
@@ -131,60 +145,70 @@ std::vector<ember::ISaboteurBase*> ember::saboteur::priv::flipflop<T>::getSabote
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 const size_t ember::saboteur::priv::flipflop<T>::locations (const std::type_identity<ember::fault::seu_t>) const
 {
    return bw;
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 const size_t ember::saboteur::priv::flipflop<T>::locations (const std::type_identity<ember::fault::sa1_t>) const
 {
    return freeSaLocations;
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 const size_t ember::saboteur::priv::flipflop<T>::locations (const std::type_identity<ember::fault::sa0_t>) const
 {
    return freeSaLocations;
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 void ember::saboteur::priv::flipflop<T>::genFaultMask (const std::type_identity<ember::fault::seu_t>)
 {
    genSeuMask();
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 void ember::saboteur::priv::flipflop<T>::genFaultMask (const std::type_identity<ember::fault::sa1_t>)
 {
    genSa1Mask();
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 void ember::saboteur::priv::flipflop<T>::genFaultMask (const std::type_identity<ember::fault::sa0_t>)
 {
    genSa0Mask();
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 void ember::saboteur::priv::flipflop<T>::clearFaultMask (const std::type_identity<ember::fault::seu_t>)
 {
     clearSeuMask();
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 void ember::saboteur::priv::flipflop<T>::clearFaultMask (const std::type_identity<ember::fault::sa1_t>)
 {
     clearSa1Mask();
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 void ember::saboteur::priv::flipflop<T>::clearFaultMask (const std::type_identity<ember::fault::sa0_t>)
 {
     clearSa0Mask();
 }
 
-template <typename T> void ember::saboteur::priv::flipflop<T>::clearAllMasks ()
+template <typename T>
+requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::clearAllMasks ()
 {
     clearSeuMask ();
     clearSa0Mask ();
@@ -192,18 +216,21 @@ template <typename T> void ember::saboteur::priv::flipflop<T>::clearAllMasks ()
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 void ember::saboteur::priv::flipflop<T>::applyFault (const std::type_identity<ember::fault::seu_t>)
 {
     applySeuFault();
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 void ember::saboteur::priv::flipflop<T>::applyFault (const std::type_identity<ember::fault::sa1_t>)
 {
     applySa1Fault();
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 void ember::saboteur::priv::flipflop<T>::applyFault (const std::type_identity<ember::fault::sa0_t>)
 {
     applySa0Fault();
@@ -211,6 +238,7 @@ void ember::saboteur::priv::flipflop<T>::applyFault (const std::type_identity<em
 
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 void ember::saboteur::priv::flipflop<T>::applyAllFaults ()
 {
     applySeuFault ();
@@ -219,12 +247,14 @@ void ember::saboteur::priv::flipflop<T>::applyAllFaults ()
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 size_t ember::saboteur::priv::flipflop<T>::faultModelCount () const
 {
         return 3;
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 ember::saboteur::priv::flipflop<T>::flipflop (const size_t& bitwidth)
     : name ("reg"), bw (bitwidth), din ("din"), dout ("dout")
 {
@@ -242,6 +272,7 @@ ember::saboteur::priv::flipflop<T>::flipflop (const size_t& bitwidth)
 }
 
 template <typename T>
+requires (!ember::is_array<T>::value)
 ember::saboteur::priv::flipflop<T>::flipflop (const char* instanceId, const size_t& bitwidth)
     : name (instanceId), bw (bitwidth), din ("din"), dout ("dout")
 {
@@ -258,7 +289,8 @@ ember::saboteur::priv::flipflop<T>::flipflop (const char* instanceId, const size
     resetCellList ();
 }
 
-template <typename T> ember::saboteur::priv::flipflop<T>::~flipflop ()
+template <typename T>
+requires (!ember::is_array<T>::value) ember::saboteur::priv::flipflop<T>::~flipflop ()
 {
     delete seuMask;
     delete sa0Mask;
