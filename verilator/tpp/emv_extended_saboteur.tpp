@@ -2,7 +2,7 @@
 #define __EMBER_VERILATOR_EXTENDED_SABOTEUR_TPP__
 
 template <typename T, size_t bitwidth, bool inplace>
-const char* ember::verilator::saboteurHelper<T, bitwidth, true, inplace>::id ()
+std::string_view ember::verilator::saboteurHelper<T, bitwidth, true, inplace>::id ()
 {
     return name.c_str ();
 }

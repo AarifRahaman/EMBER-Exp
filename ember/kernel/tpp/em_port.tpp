@@ -1,6 +1,6 @@
 #pragma once
 
-template <typename T> const char* ember::Port<T>::id() {
+template <typename T> std::string_view ember::Port<T>::id() {
     return name.c_str();
 }
 

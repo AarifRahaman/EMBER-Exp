@@ -5,7 +5,7 @@
 #include <string_view>
 
 template <typename T>
-concept FaultModel = requires {
+concept FaultClass = requires {
     {T::name} -> std::convertible_to<std::string_view>;
     {T::timing} -> std::convertible_to<ember::fault::FaultTiming>;
 };

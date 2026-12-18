@@ -2,6 +2,7 @@
 #define __NETLIST_HPP__
 
 #include "ember.hpp"
+#include <string_view>
 #include "ember_saboteurs.hpp"
 
 //* =================================
@@ -33,7 +34,7 @@ class netlist : public ember::IModule
     ember::outPort<bool> out;
 
     // ember Module Methods
-    const char* id ();
+    std::string_view id ();
     void reset ();
     void update ();
     void eval ();

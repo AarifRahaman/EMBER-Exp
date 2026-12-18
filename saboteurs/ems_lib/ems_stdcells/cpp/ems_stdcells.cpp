@@ -7,7 +7,7 @@
 
 #include "ems_stdcells.hpp"
 
-const char* ember::saboteur::priv::gate::id ()
+std::string_view ember::saboteur::priv::gate::id ()
 {
     return name.c_str ();
 }

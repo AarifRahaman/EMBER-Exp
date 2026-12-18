@@ -1,6 +1,7 @@
 #pragma once
 
 #include "em_iport.hpp"
+#include <string_view>
 
 #include <sstream>
 #include <tuple>
@@ -17,7 +18,7 @@ template <typename T> class Port : public IPort<T> {
     T* data;
 
   public:
-    const char* id();
+    std::string_view id();
     void bind(IPort<T>& other); // Bind to a different port
     void bind();                // For self binding
     void write(const T& value); // write to port

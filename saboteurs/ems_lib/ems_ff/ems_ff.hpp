@@ -1,6 +1,7 @@
 #pragma once
 
 #include "emf_models.hpp"
+#include <string_view>
 #include "em_fault.hpp"
 #include "em_imodule.hpp"
 #include "em_isaboteur.hpp"
@@ -57,10 +58,11 @@ class flipflop : public ember::ISaboteur<ember::fault::seu_t>,
     outPort<T> dout;
 
     // Methods - IModule
-    const char* id ();
+    std::string_view id ();
     void update ();
     void reset ();
-    void eval () {}
+    void eval () {};
+    std::vector<std::string_view> faultModelNames () const override;
 
     // Methods - ISaboteur
     std::size_t locations (const std::type_identity<ember::fault::seu_t>) const override;
@@ -81,7 +83,7 @@ class flipflop : public ember::ISaboteur<ember::fault::seu_t>,
 
     void clearAllMasks () override;
     void applyAllFaults () override;
-    size_t faultModelCount () const override;
+    
 
     // CTORS
     flipflop (const size_t& bitwidth);

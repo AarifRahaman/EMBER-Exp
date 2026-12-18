@@ -12,7 +12,7 @@ namespace ember {
 
 // Component Interface
 
-template<FaultModel FM>
+template<FaultClass FM>
 class ISaboteur : public virtual IObject {
   protected:
     ISaboteur() {}
@@ -22,8 +22,6 @@ class ISaboteur : public virtual IObject {
     virtual void clearAllMasks() = 0;
 
     virtual void applyAllFaults() = 0;
-
-    virtual std::size_t faultModelCount() const = 0;
   
     virtual std::size_t locations(const std::type_identity<FM>) const = 0;
 

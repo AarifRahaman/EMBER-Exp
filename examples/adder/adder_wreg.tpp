@@ -6,7 +6,7 @@
 //
 
 // PUBLIC
-template <typename T> const char* debug::adder_wreg<T>::id ()
+template <typename T> std::string_view debug::adder_wreg<T>::id ()
 {
     return name.c_str ();
 }

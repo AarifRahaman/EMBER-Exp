@@ -11,7 +11,7 @@ namespace ember {
 namespace fault {
 
 // Weighted Uniform Distribution over components size
-template<FaultModel FM>
+template<FaultClass FM>
 ISaboteur<FM>* uniform(const std::vector<ISaboteur<FM>*>& vec);
 
 } // namespace fault

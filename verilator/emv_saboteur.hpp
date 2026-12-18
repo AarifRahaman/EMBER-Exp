@@ -2,6 +2,7 @@
 #define __EMBER_VERILATOR_SABOTEUR_HPP__
 
 #include <bitset>
+#include <string_view>
 #include <string>
 
 #include "em_defs.hpp"
@@ -25,7 +26,7 @@ template <typename T, size_t bitwidth, bool is_extended, bool inplace = true>
 class saboteurHelper : public ISaboteur
 {
   public:
-    const char* id ();
+    std::string_view id ();
     const size_t locations (const ember::fault::model& fModel) const;
 
     void genFaultMask (const ember::fault::model& fModel);
@@ -57,7 +58,7 @@ class saboteurHelper<T, bitwidth, true, inplace> : public ISaboteur
     void applySeuFault ();
 
   public:
-    const char* id ();
+    std::string_view id ();
     const size_t locations (const ember::fault::model& fModel) const;
 
     void genFaultMask (const ember::fault::model& fModel);
@@ -89,7 +90,7 @@ class saboteurHelper<T, bitwidth, false, inplace> : public ISaboteur
     void applySeuFault ();
 
   public:
-    const char* id ();
+    std::string_view id ();
     const size_t locations (const ember::fault::model& fModel) const;
 
     void genFaultMask (const ember::fault::model& fModel);

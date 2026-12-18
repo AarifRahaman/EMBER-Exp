@@ -2,6 +2,7 @@
 #define __ADDER_ARRAY_HPP__
 
 #include "ember.hpp"
+#include <string_view>
 #include "ember_saboteurs.hpp"
 
 namespace debug
@@ -28,7 +29,7 @@ template <typename T> class adder_array : public ember::IModule
     void connect ();
     void connect (ember::port<T>* _A, ember::port<T>* _B);
 
-    const char* id ();
+    std::string_view id ();
     void reset ();
     void update ();
     void eval ();

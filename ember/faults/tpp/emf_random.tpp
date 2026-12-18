@@ -8,7 +8,7 @@
 namespace ember {
 namespace fault {
 
-template <FaultModel FM>
+template <FaultClass FM>
 ISaboteur<FM>* uniform(const std::vector<ISaboteur<FM>*>& vec) {
     const std::type_identity<FM> tag{};
     std::size_t totalLocations = 0;

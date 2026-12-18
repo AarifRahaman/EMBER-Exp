@@ -1,7 +1,7 @@
 
 #include "mac_wrapper.hpp"
 
-const char* mac_wrapper::id ()
+std::string_view mac_wrapper::id ()
 {
     return name.c_str ();
 }

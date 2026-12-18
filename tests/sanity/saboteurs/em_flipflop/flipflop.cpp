@@ -1,5 +1,7 @@
 #include <bit>
 #include <cstdint>
+#include <string_view>
+#include <vector>
 #include <catch2/catch_test_macros.hpp>
 
 #include "ember.hpp"
@@ -36,7 +38,8 @@ TEST_CASE ("flipflop: reports its fault models and locations", "[flipflop]")
 {
     ff_t ff (BW);
 
-    REQUIRE (ff.faultModelCount () == 3);
+    const std::vector<std::string_view> expected{"SEU", "SA0", "SA1"};
+    REQUIRE (ff.faultModelNames() == expected);
     REQUIRE (ff.locations (std::type_identity<seu>{}) == BW);
     REQUIRE (ff.locations (std::type_identity<sa0>{}) == BW);
     REQUIRE (ff.locations (std::type_identity<sa1>{}) == BW);

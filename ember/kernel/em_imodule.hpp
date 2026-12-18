@@ -5,6 +5,7 @@
 #include "em_isaboteur.hpp"
 
 #include <vector>
+#include <string_view>
 #include <memory>
 
 namespace ember {
@@ -19,10 +20,12 @@ class IModule : public virtual IObject {
     virtual void update () = 0;
     virtual void eval () = 0;
 
-    template<FaultModel FM>
-    auto getSaboteurs() {}
+    template<FaultClass FM>
+    std::vector<ISaboteur<FM>*> getSaboteurs() {}
 
     virtual void reset () = 0;
+    virtual std::vector<std::string_view> faultModelNames() const = 0;
+    
 };
 
 

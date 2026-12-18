@@ -2,6 +2,7 @@
 #define __MAC_WRAPPER_HPP__
 
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "ember.hpp"
@@ -39,7 +40,7 @@ class mac_wrapper : public ember::IModule
     void connect ();
 
     // Core Routines
-    const char* id ();
+    std::string_view id ();
     void update ();
     void eval () {}
     std::vector<ember::ISaboteur*> getSaboteurs ();

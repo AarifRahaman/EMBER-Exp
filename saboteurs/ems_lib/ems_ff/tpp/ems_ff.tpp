@@ -117,8 +117,10 @@ requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::c
     *sa0Mask = ~0;
 }
 
+// Module Method
+
 template <typename T>
-requires (!ember::is_array<T>::value) const char* ember::saboteur::priv::flipflop<T>::id ()
+requires (!ember::is_array<T>::value) std::string_view ember::saboteur::priv::flipflop<T>::id ()
 {
     return name.c_str ();
 }
@@ -134,6 +136,19 @@ requires (!ember::is_array<T>::value) void ember::saboteur::priv::flipflop<T>::u
 {
     dout.write (din.read ());
 }
+
+template <typename T>
+requires (!ember::is_array<T>::value)
+std::vector<std::string_view>
+ember::saboteur::priv::flipflop<T>::faultModelNames() const {
+    return {
+        ember::fault::seu_t::name,
+        ember::fault::sa0_t::name,
+        ember::fault::sa1_t::name,
+    };
+}
+
+//Saboteur Method
 
 template <typename T>
 requires (!ember::is_array<T>::value)
@@ -237,12 +252,7 @@ void ember::saboteur::priv::flipflop<T>::applyAllFaults ()
     applySa1Fault ();
 }
 
-template <typename T>
-requires (!ember::is_array<T>::value)
-size_t ember::saboteur::priv::flipflop<T>::faultModelCount () const
-{
-        return 3;
-}
+
 
 template <typename T>
 requires (!ember::is_array<T>::value)

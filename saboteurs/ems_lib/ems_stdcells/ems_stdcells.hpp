@@ -1,6 +1,7 @@
 #pragma once
 
 #include "em_fault.hpp"
+#include <string_view>
 #include "em_port.hpp"
 
 namespace ember
@@ -23,7 +24,7 @@ class gate : public ember::ISaboteur, ember::IModule
 
   public:
     // Methods - IModule
-    const char* id ();
+    std::string_view id ();
     void update ()
     {
         seuMask = false;

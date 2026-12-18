@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string_view>
 #include <type_traits>
 
 #include "ember.hpp"
@@ -72,8 +73,10 @@ int main (int argc, char* argv[])
         tick++;
     }
 
-       // --- Saboteur interface test ---
-    std::cout << "-I: faultModelCount = " << mem.faultModelCount() << std::endl;
+    // --- Saboteur interface test ---
+    for (const std::string_view name : mem.faultModelNames()) {
+        std::cout << "-I: fault model = " << name << std::endl;
+    }
 
     if (!mem.getSaboteurs<ember::fault::seu_t>().empty()) {
     std::cout << "-I: seu_t supported" << std::endl;

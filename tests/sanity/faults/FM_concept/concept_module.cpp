@@ -8,10 +8,10 @@ struct FaultX {};
 
 
 //Compile time Test
-TEST_CASE("FaultModel concept")
+TEST_CASE("FaultClass concept")
 {
-    STATIC_REQUIRE(FaultModel<ember::fault::seu_t>);
-    STATIC_REQUIRE(FaultModel<ember::fault::sa0_t>);
-    STATIC_REQUIRE(FaultModel<ember::fault::sa1_t>);
-    STATIC_REQUIRE(!FaultModel<FaultX>);
+    STATIC_REQUIRE(FaultClass<ember::fault::seu_t>);
+    STATIC_REQUIRE(FaultClass<ember::fault::sa0_t>);
+    STATIC_REQUIRE(FaultClass<ember::fault::sa1_t>);
+    STATIC_REQUIRE(!FaultClass<FaultX>);
 }

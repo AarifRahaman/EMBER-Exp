@@ -4,7 +4,7 @@
 //
 // === adder === //
 //
-template <typename T> const char* debug::adder<T>::id ()
+template <typename T> std::string_view debug::adder<T>::id ()
 {
     return name.c_str ();
 }

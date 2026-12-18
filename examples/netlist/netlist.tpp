@@ -2,7 +2,7 @@
 #define __NETLIST_TPP__
 
 // Simulator-specific Method
-const char* netlist::id ()
+std::string_view netlist::id ()
 {
     return name.c_str ();
 }

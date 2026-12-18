@@ -9,6 +9,7 @@
 #include <vector>
 #include <deque>
 #include <type_traits> // Required for std::is_array
+#include <string_view> 
 
 namespace ember
 {
@@ -214,7 +215,7 @@ class dpsram : public ember::ISaboteur<ember::fault::seu_t>,
     outPort<array<T>> dout;
 
     // Methods - IModule
-    const char* id ()
+    std::string_view id ()
     {
         return name.c_str ();
     }
@@ -343,9 +344,14 @@ class dpsram : public ember::ISaboteur<ember::fault::seu_t>,
         applySa1Fault ();
     }
 
-    std::size_t faultModelCount() const override
+    std::vector<std::string_view> faultModelNames() const override
     {
-        return 3;
+        return {
+            ember::fault::seu_t::name,
+            ember::fault::sa0_t::name,
+            ember::fault::sa1_t::name,
+
+        };
     }
 
     // CTORS
