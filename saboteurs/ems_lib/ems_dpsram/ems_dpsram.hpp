@@ -370,7 +370,7 @@ class dpsram : public ember::ISaboteur<ember::fault::seu_t>,
         randomize ();
         clearAllMasks ();
 
-        registerSaboteur<ember::fault::seu_t>(*this); //Adds the DPSRAM to its own list once
+       
     }
 
     dpsram (const char* instanceId, const size_t depth, const size_t linesize,
@@ -389,7 +389,7 @@ class dpsram : public ember::ISaboteur<ember::fault::seu_t>,
         randomize ();
         clearAllMasks ();
 
-        registerSaboteur<ember::fault::seu_t>(*this);
+
 
     }
     ~dpsram ()

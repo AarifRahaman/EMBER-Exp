@@ -270,7 +270,7 @@ ember::saboteur::priv::flipflop<T>::flipflop (const size_t& bitwidth)
     clearSa1Mask ();
 
     resetCellList ();
-    registerSaboteur<ember::fault::seu_t>(*this);
+    
 }
 
 template <typename T>
@@ -289,7 +289,7 @@ ember::saboteur::priv::flipflop<T>::flipflop (const char* instanceId, const size
     clearSa1Mask ();
 
     resetCellList ();
-    registerSaboteur<ember::fault::seu_t>(*this);
+    
 }
 
 template <typename T>
